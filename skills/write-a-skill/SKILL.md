@@ -7,21 +7,17 @@ description: Write a new agent skill, and optionally ship it to every host throu
 
 ## Process
 
-1. **Gather requirements** - ask user about:
-   - What task/domain does the skill cover?
-   - What specific use cases should it handle?
-   - Does it need executable scripts or just instructions?
-   - Any reference materials to include?
-
-2. **Draft the skill** - create:
-   - SKILL.md with concise instructions
-   - Additional reference files if content exceeds 500 lines
-   - Utility scripts if deterministic operations needed
-
-3. **Review with user** - present draft and ask:
-   - Does this cover your use cases?
-   - Anything missing or unclear?
-   - Should any section be more/less detailed?
+1. **Gather requirements** - infer the task, use cases, constraints, and
+   reference material from the request and repository. Ask only about choices
+   that materially affect the result and cannot be resolved from context.
+2. **Draft the skill** - ground it in real workflows and documented behavior.
+   Keep instructions focused; add reference files or scripts only when useful.
+3. **Validate and iterate** - validate frontmatter and paths; try realistic
+   positive and near-miss prompts, including a boundary case. Compare with a
+   no-skill baseline when practical, inspect traces, and revise based on
+   observed failures. Report untested clients and capability limits.
+4. **Review** - present the draft and invite feedback when review is requested
+   or a material design decision remains.
 
 ## Skill Structure
 
@@ -59,7 +55,9 @@ description: Brief description of capability. Use when [specific triggers].
 
 ## Description Requirements
 
-The description is **the only thing your agent sees** when deciding which skill to load. It's surfaced in the system prompt alongside all other installed skills. Your agent reads these descriptions and picks the relevant skill based on the user's request.
+The description is the primary discovery signal. Some clients also support
+explicit invocation and client-specific metadata; do not assume identical
+discovery behavior across clients.
 
 **Goal**: Give your agent just enough info to know:
 
@@ -99,11 +97,9 @@ Scripts save tokens and improve reliability vs generated code.
 
 ## When to Split Files
 
-Split into separate files when:
-
-- SKILL.md exceeds 100 lines
-- Content has distinct domains (finance vs sales schemas)
-- Advanced features are rarely needed
+Split when content has distinct domains or detail that is rarely needed. The
+Agent Skills specification recommends keeping the main file under 500 lines and
+5,000 tokens; prefer shorter instructions when they remain complete.
 
 ## Review Checklist
 
@@ -111,11 +107,13 @@ After drafting, verify:
 
 - [ ] Description includes triggers ("Use when...")
 - [ ] Description does not collide with an existing skill's triggers
-- [ ] SKILL.md under 100 lines
+- [ ] Main instructions are concise and within the specification's recommended limits
 - [ ] No time-sensitive info
 - [ ] Consistent terminology
 - [ ] Concrete examples included
 - [ ] References one level deep
+- [ ] Realistic trigger and output checks cover normal and boundary cases
+- [ ] Client-specific features and runtime prerequisites are explicit
 
 ## Shipping to every host
 
