@@ -28,4 +28,12 @@ Lead with **adopt**, **extend**, **build**, **validate first**, or **drop**, and
 - The strongest reason not to pursue the idea, and what remains unknown.
 - One practical next step that could change the verdict.
 
-Give architecture or implementation direction only when the evidence supports building. If demand, feasibility, or access isn't established, say so rather than filling the gap with a design. Deliver in chat by default. If asked to save it, write the full report to the requested path; when the destination is Obsidian, use the Obsidian skill. Do not commit or push.
+Give architecture or implementation direction only when the evidence supports building. If demand, feasibility, or access isn't established, say so rather than filling the gap with a design.
+
+## Choose a delivery format
+
+Give the verdict and next step in chat. Keep the full report in chat unless the user requests another destination or a Shared site would make a real difference, such as a long comparison with several tables, diagrams, or sections the user will revisit. Don't suggest a site for a short report, and don't publish just because a report is long.
+
+If a site would help, finish the research and tell the user why that format is useful. Ask before publishing unless the user explicitly requested Shared for this report. Read the `shared-sites` skill before deployment. Shared is unauthenticated: never publish private, sensitive, or proprietary material there. Use a new site name unless the user explicitly identifies a site to update and authorizes that update. Verify the page opens and its citations are usable, then return the link. If Shared is unavailable or unsuitable, deliver the report in chat.
+
+If asked to save to a file, use the requested path. Use the Obsidian skill for vault destinations. Do not commit or push research output.
