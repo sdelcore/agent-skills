@@ -1,81 +1,18 @@
 ---
 name: obsidian
-description: >
-  This skill should be used when the user mentions their "Obsidian vault",
-  "notes", "daily note", "weekly note", "journal", asks about "tasks" or
-  "todos" that are not related to the current codebase, references personal
-  projects like "aria", "HMS", "NOVA", "thesis", "blog", "Home Lab", asks
-  "what did I work on", "what's on my plate", "what's due", "show my tasks",
-  "check my notes", mentions project status or progress outside the current
-  repo, references "quick notes", or asks about anything stored in their
-  personal knowledge base or vault. This skill provides read-only access to
-  the user's Obsidian vault from any working directory.
+description: Capture work in the user's Obsidian vault when asked to save a note, record a project update, or add to a daily note. Also use when explicitly asked to find or read a vault note. Not for task management or automatic logging.
 ---
 
-# Obsidian Vault Access
+# Capture work in Obsidian
 
-The user's Obsidian vault is at `/home/sdelcore/Obsidian/sdelcore`. Use Glob, Grep, and Read tools with absolute paths to search and read vault files from any working directory.
+Use `OBSIDIAN_VAULT` if configured, otherwise `$HOME/Obsidian/sdelcore`. Confirm the directory exists before reading or writing. If it is unavailable, ask for the path rather than creating a new vault or guessing another destination.
 
-## Vault Layout
+## Put the note where it belongs
 
-```
-/home/sdelcore/Obsidian/sdelcore/
-├── Periodic/
-│   ├── Daily/YYYY-MM-DD.md        # Daily notes (tasks, events, work logs)
-│   └── Weekly/YYYY-Www.md         # Weekly summaries
-├── Projects/                       # aria, blog, droidcode, Home Lab, Ideas, Paradise Resort, voiced
-├── Work/                           # HMS.md, HMS Tool Certification/, Infrastructure/, NOVA/
-├── WISE Lab/                       # E2E ADS X/, GeoScenario/, Admin/
-├── Personal/                       # Personal life notes
-├── Vault/                          # Reference materials, knowledge base
-├── Archive/                        # Completed/old items
-├── Tasks.md                        # Dashboard queries only (not raw data)
-├── Projects.md                     # Dashboard queries only (not raw data)
-└── Quick Notes.md                  # Scratch pad
-```
+- **Daily update:** Use `Periodic/Daily/YYYY-MM-DD.md` for the requested date, or today's date in the user's timezone. Follow the existing note's headings. Use the existing template if creating a note and the template is available.
+- **Project update or decision:** Find the existing note under `Projects/` or `Work/`. Add to the relevant section and use existing Obsidian links where they help.
+- **Reference or reusable knowledge:** Use an existing note or an appropriate folder under `Vault/`. If there are multiple plausible destinations and choosing would change where the user finds the note, ask one short question.
 
-## Frontmatter Schema
+An explicit destination takes precedence. Read the target before editing. Append or edit the relevant section; preserve unrelated text, frontmatter, and formatting. Keep the entry short and factual. Record decisions, results, or useful context, and link to source material when available. Distinguish what happened from what is planned or unverified.
 
-Project files use:
-```yaml
-type: project
-status: active | planning | on-hold | completed | archived
-priority: high | medium | low
-area: work | personal | research
-project-tag: kebab-case-name
-start-date: YYYY-MM-DD
-target-date: YYYY-MM-DD
-```
-
-## Task Format
-
-**Checkbox statuses:**
-- `[ ]` — Todo (open)
-- `[/]` — In Progress
-- `[x]` — Done (auto-sets `✅ YYYY-MM-DD`)
-- `[-]` — Cancelled (auto-sets `❌ YYYY-MM-DD`)
-
-**Examples:**
-```
-- [ ] Task description #project/tag-name 📅 YYYY-MM-DD
-- [ ] High priority task #project/tag ⏫ 📅 YYYY-MM-DD
-- [/] In-progress task #project/tag ⏳ YYYY-MM-DD 📅 YYYY-MM-DD
-- [x] Completed task #project/tag 📅 YYYY-MM-DD ✅ YYYY-MM-DD
-- [-] Cancelled task #project/tag ❌ YYYY-MM-DD
-```
-
-**Date markers:** `📅` due date, `⏳` scheduled date (when to start), `✅` done date, `❌` cancelled date
-**Priority markers:** `⏫` high, `🔼` medium, `🔽` low
-**Project tags:** `#project/kebab-case` — known tags: `aria`, `HMS`, `HMS-Bakery`, `HMS-Tool-Cert`, `thesis`, `blog`, `home-lab`.
-
-## Search Strategies
-
-**Finding tasks**: Grep for `- \[ \]` (open), `- \[/\]` (in-progress), `- \[x\]` (done), or `- \[-\]` (cancelled) in `/home/sdelcore/Obsidian/sdelcore`. Filter with project tags or dates. Do NOT read Tasks.md for raw tasks — it contains only Obsidian plugin queries.
-
-**Finding project status**: Read the project's `.md` file for frontmatter, grep for open tasks with its tag, grep recent daily notes for `## [[ProjectName]]` work log headers.
-
-**Daily notes**: Read `Periodic/Daily/YYYY-MM-DD.md` for a specific date. Glob `Periodic/Daily/YYYY-MM-*.md` for a date range.
-
-**Knowledge base**: Glob `Vault/**/*.md` or grep vault-wide for content matches.
-
-**Deep research**: For queries spanning many files, use the Agent tool with an Explore subagent pointed at the vault path.
+Write only when asked to capture something. Do not manage tasks, log conversations automatically, or copy secrets into notes. After writing, verify the update and report the vault-relative path.
