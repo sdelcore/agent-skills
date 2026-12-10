@@ -1,6 +1,6 @@
 ---
 name: visual-evidence
-description: Tests visual workflows in isolated environments, records real interactions, and publishes viewable evidence to Shared. Use when asked for visual end-to-end tests, VM recordings, video proof, or to share UI test evidence.
+description: Tests UI and CLI workflows in isolated environments and captures evidence of real runs. Use when asked for end-to-end recordings, terminal replays, video proof, or shareable test evidence.
 ---
 
 # Visual Evidence
@@ -20,7 +20,19 @@ description: Tests visual workflows in isolated environments, records real inter
 
 For NixOS VM tests, use the existing test driver where possible. The test runs in a separate guest; no host configuration activation is required. Nix flake source snapshots omit untracked files, so account for new test inputs explicitly without staging unrelated changes. `machine.copy_from_vm` copies into a destination directory, not a file path. Avoid requiring real GPU acceleration in hardware-free tests.
 
-## Publish to Shared
+## Capture CLI evidence
+
+- If a visible terminal is part of the workflow, record its window like any other UI. Keep the command and resulting output readable.
+- For a headless interactive CLI or TUI, use a terminal-session recorder such as asciinema when a replay is useful or requested. Replay the result to verify the interaction is readable and complete. Record only the scoped session, using test data and no secrets.
+- For a non-interactive command, capture the command, stdout, stderr, and the command's own exit code. Check the expected output or side effect independently. Do not mistake a recorder's or pipeline's exit code for the command's result. Use plain logs when a replay adds nothing.
+
+## Deliver evidence
+
+Return the local artifact or whatever destination the user requested, along with what passed and what remains unverified. Recording a test does not authorize publishing it.
+
+## Publish to Shared (only if requested)
+
+If the user requests publication to Shared, follow the steps below. Otherwise, stop after verifying and delivering the evidence.
 
 - Read `skill://shared-sites` before deploying. Shared is unauthenticated and trusted-network only; inspect the recording for secrets and private material before upload. Do not publish sensitive evidence.
 - Check the proposed site name is unused, or use a unique test-specific name. Never force an overwrite or replace an existing site without authorization. Put an HTML page and video in a temporary directory, with a native `<video controls playsinline>` element, a direct download link, and brief truthful context identifying fixtures and limitations.
